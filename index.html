@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chiho Menu SOP Library</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;800&family=Noto+Sans+Thai:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, crafted, back-of-house library for Chiho Ramen staff
+   IDEA: a ramen-shop bookshelf of laminated SOP manuals
+   PICTURE: the shelf of manual "books" with food photos is the picture
+   COLOUR and TYPE: Mushroom Grey + Hickory brown, miso accent; Montserrat + Noto Sans Thai
+   LAYOUT: hickory masthead with search, category chips, shelves by category, book modal, page reader */
+:root{color-scheme:light dark;
+ --mush:#D8CEC1;--hick:#362015;
+ --bg:light-dark(#F3EEE7,#17100b);--paper:light-dark(#FFFDF9,#21170f);--ink:light-dark(#2b1a10,#EFE7DC);
+ --soft:light-dark(#6f5a4b,#b9a897);--line:light-dark(#e3d9cc,#3a2b20);--chip:light-dark(#e9e1d6,#2b2018);
+ --miso:#B4532A;--band:#362015;--bandink:#F3EEE7;
+ --shadow:0 1px 2px rgba(54,32,21,.08),0 8px 24px rgba(54,32,21,.10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans Thai","Montserrat",system-ui,sans-serif;overflow-x:clip}
+.en,h1,h2,.btn,.chip,label{font-family:"Montserrat","Noto Sans Thai",system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--miso);outline-offset:2px}
+.hidden{display:none!important}
+.mask{display:inline-block;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.word{--m:url(data:image/png;base64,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);width:150px;aspect-ratio:420/179}
+.round{--m:url(data:image/png;base64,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);aspect-ratio:240/245}
+
+/* login */
+#login{min-height:100dvh;display:grid;place-items:center;padding:24px;background:
+ radial-gradient(1200px 600px at 80% -10%,rgba(216,206,193,.18),transparent 60%),var(--band);color:var(--bandink)}
+.lcard{width:min(420px,100%);background:var(--paper);color:var(--ink);border-radius:22px;padding:36px 30px 28px;box-shadow:0 30px 80px rgba(0,0,0,.35);text-align:center}
+.lcard .round{width:116px;color:var(--hick)}
+:root[data-theme=dark] .lcard .round{color:var(--mush)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lcard .round{color:var(--mush)}}
+.lcard h1{font-size:22px;margin:14px 0 2px;font-weight:700;line-height:1.2}
+.lcard p{margin:0 0 22px;color:var(--soft);font-size:14px}
+.field{display:block;text-align:left;margin-bottom:14px}
+.field span{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:var(--soft)}
+.inp{width:100%;min-height:46px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px}
+.inp:focus{border-color:var(--hick);outline:none;box-shadow:0 0 0 3px rgba(180,83,42,.25)}
+.pw{position:relative}.pw button{position:absolute;right:6px;top:6px;height:34px;border:0;background:none;color:var(--soft);font-size:13px;padding:0 10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid transparent;font-weight:700;font-size:15px;background:var(--chip);color:var(--ink);white-space:nowrap}
+.btn.pri{background:var(--hick);color:#F3EEE7}
+:root[data-theme=dark] .btn.pri{background:var(--mush);color:var(--hick)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.pri{background:var(--mush);color:var(--hick)}}
+.btn.ghost{background:transparent;border-color:var(--line)}
+.btn.warn{background:#8e2b1a;color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.wide{width:100%}
+.err{color:#b3261e;font-size:14px;min-height:21px;margin:4px 0 8px}
+
+/* masthead */
+header.mast{background:var(--band);color:var(--bandink);padding:18px max(5vw,16px) 0}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;max-width:1240px;margin:0 auto}
+.top .word{color:var(--mush);width:132px}
+.top .sub{font-size:13px;opacity:.75;border-left:1px solid rgba(216,206,193,.35);padding-left:14px;line-height:1.3}
+.top .sp{flex:1}
+.who{display:flex;align-items:center;gap:8px;font-size:14px}
+.who .btn{min-height:38px;padding:0 14px;font-size:13px;background:rgba(216,206,193,.14);color:var(--bandink)}
+.who .btn.admin{background:var(--mush);color:var(--hick)}
+.hero{max-width:1240px;margin:0 auto;padding:clamp(22px,4vw,44px) 0 0}
+.hero h1{font-size:clamp(28px,4.4vw,46px);line-height:1.08;margin:0 0 6px;font-weight:800;text-wrap:balance;letter-spacing:-.01em}
+.hero h1 small{display:block;font-size:.42em;font-weight:500;opacity:.7;margin-top:8px;letter-spacing:0}
+.search{position:relative;margin:22px 0 18px;max-width:760px}
+.search input{width:100%;min-height:58px;border-radius:16px;border:0;padding:0 52px 0 54px;font-size:17px;background:#FFFDF9;color:#2b1a10;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.search svg{position:absolute;left:18px;top:17px;width:24px;height:24px;color:#8a7362}
+.search .x{position:absolute;right:8px;top:7px;width:44px;height:44px;border:0;background:none;color:#8a7362;font-size:22px;border-radius:12px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 18px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:40px;border-radius:999px;border:1px solid rgba(216,206,193,.3);background:transparent;color:var(--bandink);padding:0 16px;font-size:14px;font-weight:500}
+.chip b{font-weight:700;opacity:.6;margin-left:6px}
+.chip[aria-pressed=true]{background:var(--mush);color:var(--hick);border-color:var(--mush)}
+.noodle{display:block;width:100%;height:26px;color:var(--bg)}
+
+/* shelves */
+main{max-width:1240px;margin:0 auto;padding:8px max(5vw,16px) 64px}
+.shelf{margin-top:30px}
+.shelf h2{display:flex;align-items:baseline;gap:12px;font-size:22px;margin:0 0 14px;font-weight:800}
+.shelf h2 .en{font-size:13px;font-weight:500;color:var(--soft)}
+.shelf h2 .n{margin-left:auto;font-size:13px;color:var(--soft);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:22px 18px;padding-bottom:22px;border-bottom:10px solid var(--chip);border-radius:0 0 4px 4px}
+.book{all:unset;cursor:pointer;display:flex;flex-direction:column;border-radius:6px 14px 14px 6px;background:var(--paper);box-shadow:var(--shadow);overflow:hidden;transition:transform .25s ease,box-shadow .25s ease;position:relative}
+.book:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 2px 4px rgba(54,32,21,.1),0 18px 36px rgba(54,32,21,.18)}
+.book:focus-visible{outline:3px solid var(--miso);outline-offset:3px}
+.book::before{content:"";position:absolute;left:0;top:0;bottom:0;width:9px;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(0,0,0,.05) 70%,rgba(255,255,255,.15));z-index:2}
+.cov{position:relative;aspect-ratio:5/4;background:var(--hick);overflow:hidden}
+.cov img{width:100%;height:100%;object-fit:cover;display:block}
+.cov .typo{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:14px 14px 12px 20px;color:var(--mush);
+ background:radial-gradient(120% 90% at 100% 0,rgba(216,206,193,.16),transparent 60%),var(--hick)}
+.cov .typo .round{position:absolute;right:-18px;top:-14px;width:104px;color:rgba(216,206,193,.22)}
+.cov .typo .en{font-size:13px;font-weight:700;letter-spacing:.02em;line-height:1.25;text-transform:uppercase}
+.tag{position:absolute;left:16px;top:10px;z-index:3;font:700 11px/1 "Montserrat",sans-serif;background:rgba(255,253,249,.92);color:var(--hick);padding:5px 8px;border-radius:999px}
+.new{position:absolute;right:10px;top:10px;z-index:3;font:700 11px/1 "Montserrat",sans-serif;background:var(--miso);color:#fff;padding:5px 8px;border-radius:999px}
+.meta{padding:12px 14px 14px 20px;display:flex;flex-direction:column;gap:2px;flex:1}
+.meta .th{font-weight:700;font-size:16px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta .en{font-size:12px;color:var(--soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta .pg{margin-top:auto;padding-top:8px;font-size:12px;color:var(--soft)}
+.empty{padding:60px 20px;text-align:center;color:var(--soft)}
+.empty .round{width:90px;color:var(--line)}
+.status{color:var(--soft);font-size:14px;margin-top:22px}
+
+/* modal */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(23,16,11,.62);display:grid;place-items:center;padding:16px;backdrop-filter:blur(3px)}
+.dlg{width:min(1040px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--paper);border-radius:22px;box-shadow:0 30px 90px rgba(0,0,0,.4);position:relative}
+.dlg.sm{width:min(640px,100%)}
+.dhead{display:flex;align-items:center;gap:12px;padding:20px 24px 0}
+.dhead h2{margin:0;font-size:22px;line-height:1.2}
+.close{margin-left:auto;width:44px;height:44px;border-radius:50%;border:0;background:var(--chip);font-size:22px;line-height:1;flex:none}
+.dgrid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) minmax(0,260px);gap:26px;padding:22px 24px}
+.dcov{border-radius:6px 16px 16px 6px;overflow:hidden;box-shadow:var(--shadow);position:relative;align-self:start}
+.dcov .cov{aspect-ratio:4/5}
+.dcov .typo .round{width:170px}
+.dcov .typo .en{font-size:16px}
+.ab h3,.det h3{font-size:14px;margin:0 0 8px;color:var(--soft);font-weight:600}
+.ab .th{font-size:clamp(24px,3vw,32px);font-weight:800;line-height:1.15;margin:0}
+.ab .enl{font-family:Montserrat,sans-serif;font-weight:500;color:var(--soft);margin:4px 0 16px}
+.ab p{margin:0 0 18px;white-space:pre-line}
+.rel{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 10px}
+.rel .book{flex:none;width:128px}
+.rel .meta{padding:8px 10px 10px 16px}.rel .meta .th{font-size:13px}.rel .meta .en,.rel .meta .pg{display:none}
+.det{background:var(--bg);border-radius:16px;padding:16px 18px;align-self:start}
+.det dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 12px;font-size:14px}
+.det dt{color:var(--soft)}.det dd{margin:0;font-weight:500;text-align:right}
+.dfoot{display:flex;gap:10px;flex-wrap:wrap;padding:16px 24px 22px;border-top:1px solid var(--line)}
+.dfoot .sp{flex:1}
+@media(max-width:900px){.dgrid{grid-template-columns:minmax(0,220px) minmax(0,1fr)}.det{grid-column:1/-1}}
+@media(max-width:600px){.dgrid{grid-template-columns:1fr;padding:16px}.dcov{max-width:260px}.dhead{padding:16px 16px 0}.dfoot{padding:14px 16px 18px}.dfoot .btn{flex:1}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}.meta{padding:10px 10px 12px 16px}.meta .th{font-size:15px}.top .sub{display:none}}
+
+/* reader */
+#reader{position:fixed;inset:0;z-index:60;background:#120b07;color:#EFE7DC;display:flex;flex-direction:column}
+.rbar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#1d130d}
+.rbar .t{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.rbar .t small{font-weight:400;opacity:.65;margin-left:8px}
+.rbar button{min-width:44px;height:44px;border-radius:12px;border:0;background:rgba(239,231,220,.1);color:#EFE7DC;font-weight:700;padding:0 12px}
+.rbar .pn{font:600 14px Montserrat,sans-serif;white-space:nowrap;opacity:.85}
+.pages{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.pages::-webkit-scrollbar{display:none}
+.pg{flex:0 0 100%;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;padding:12px;overflow:auto;position:relative}
+.pg img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.zoom .pg{align-items:flex-start;justify-content:flex-start}
+.zoom .pg img{max-width:none;max-height:none;width:210%}
+.pg .ld{font-size:14px;opacity:.6}
+.rnav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:72px;border:0;border-radius:14px;background:rgba(239,231,220,.12);color:#fff;font-size:28px;z-index:2}
+.rnav.p{left:10px}.rnav.n{right:10px}
+.rfoot{padding:10px 18px 14px;background:#1d130d;display:flex;align-items:center;gap:14px}
+.rfoot input{flex:1;accent-color:var(--mush)}
+@media(max-width:600px){.rnav{display:none}}
+
+/* admin */
+.tabs{display:flex;gap:6px;padding:14px 24px 0;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{border:0;background:none;padding:10px 14px;font-weight:700;border-bottom:3px solid transparent;color:var(--soft);white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--miso)}
+.pane{padding:18px 24px 24px}
+.rows{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.row img,.row .ph{width:56px;height:44px;object-fit:cover;border-radius:8px;background:var(--hick);flex:none}
+.row .tx{flex:1}.row .tx b{display:block;line-height:1.25}.row .tx span{font-size:13px;color:var(--soft)}
+.row .btn{min-height:38px;padding:0 14px;font-size:13px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}
+.form .full{grid-column:1/-1}
+textarea.inp{min-height:96px;resize:vertical}
+.hint{font-size:13px;color:var(--soft);margin:2px 0 12px}
+.bar{height:10px;border-radius:99px;background:var(--chip);overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;width:0;background:var(--miso);transition:width .2s}
+.log{font-size:13px;color:var(--soft);max-height:180px;overflow:auto;white-space:pre-line;background:var(--bg);border-radius:12px;padding:10px 12px}
+.radio{display:flex;flex-wrap:wrap;gap:8px 18px;margin:4px 0 12px;font-size:14px}
+.radio label{display:flex;align-items:center;gap:6px}
+.confirm{background:#fbe9e5;color:#6e1d10;border-radius:12px;padding:12px 14px;margin-top:12px;font-size:14px}
+@media(max-width:600px){.form{grid-template-columns:1fr}.pane,.tabs{padding-left:16px;padding-right:16px}}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--hick);color:#F3EEE7;padding:12px 18px;border-radius:12px;z-index:90;box-shadow:var(--shadow);font-size:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<section id="login" class="hidden">
+ <form class="lcard" id="lform" autocomplete="on">
+  <span class="mask round" aria-hidden="true"></span>
+  <h1>ห้องสมุดคู่มือเมนู</h1>
+  <p class="en">Chiho Ramen · Menu SOP Library</p>
+  <label class="field"><span>ชื่อผู้ใช้ · Username</span><input class="inp" id="lu" name="username" autocomplete="username" autocapitalize="none" required></label>
+  <label class="field"><span>รหัสผ่าน · Password</span><span class="pw"><input class="inp" id="lp" name="password" type="password" autocomplete="current-password" required><button type="button" id="lshow">แสดง</button></span></label>
+  <div class="err" id="lerr" role="alert"></div>
+  <button class="btn pri wide" id="lbtn">เข้าสู่ระบบ</button>
+ </form>
+</section>
+
+<div id="app" class="hidden">
+ <header class="mast">
+  <div class="top">
+   <span class="mask word" role="img" aria-label="Chiho Ramen"></span>
+   <span class="sub">ห้องสมุดคู่มือเมนู<br><span class="en">Menu SOP Library</span></span>
+   <span class="sp"></span>
+   <div class="who"><span id="whoName"></span><button class="btn admin hidden" id="adminBtn">จัดการ</button><button class="btn" id="outBtn">ออกจากระบบ</button></div>
+  </div>
+  <div class="hero">
+   <h1>วันนี้จะทำเมนูอะไร<small class="en">Search a menu manual in Thai or English</small></h1>
+   <div class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+    <input id="q" type="search" placeholder="เช่น เกี๊ยวซ่า, ต้มยำ, karaage, tonkotsu" aria-label="ค้นหาเมนู" autocomplete="off">
+    <button class="x hidden" id="qx" aria-label="ล้างคำค้นหา">×</button>
+   </div>
+   <div class="chips" id="chips" role="toolbar" aria-label="หมวดหมู่"></div>
+  </div>
+ </header>
+ <svg class="noodle" viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true"><path fill="#362015" d="M0 0h1200v8c-50 0-50 12-100 12S1050 8 1000 8 950 20 900 20 850 8 800 8 750 20 700 20 650 8 600 8 550 20 500 20 450 8 400 8 350 20 300 20 250 8 200 8 150 20 100 20 50 8 0 8z"/></svg>
+ <main id="main"><p class="status" id="status">กำลังโหลดชั้นหนังสือ…</p></main>
+</div>
+
+<div class="ov hidden" id="detail" role="dialog" aria-modal="true" aria-labelledby="dTitle"><div class="dlg" id="dBody"></div></div>
+
+<div id="reader" class="hidden" role="dialog" aria-modal="true" aria-label="อ่านคู่มือ">
+ <div class="rbar"><button id="rClose" aria-label="ปิด">←</button><div class="t" id="rTitle"></div><span class="pn" id="rNum"></span><button id="rZoom">ซูม</button></div>
+ <div style="position:relative;flex:1;display:flex;min-height:0">
+  <div class="pages" id="pages"></div>
+  <button class="rnav p" id="rPrev" aria-label="หน้าก่อน">‹</button><button class="rnav n" id="rNext" aria-label="หน้าถัดไป">›</button>
+ </div>
+ <div class="rfoot"><input type="range" id="rRange" min="1" value="1" aria-label="ไปที่หน้า"></div>
+</div>
+
+<div class="ov hidden" id="admin" role="dialog" aria-modal="true" aria-label="จัดการห้องสมุด"><div class="dlg" id="aBody"></div></div>
+<div class="toast hidden" id="toast" role="status"></div>
+
+<script>
+{
+const SB='https://gwzsjlxvvpuslevlfqdt.supabase.co', KEY='sb_publishable_krV9mWs-5fZEXEGNUfVrcw_5t64sWCd';
+const PDFJS='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/';
+const CATS=[['ramen','ราเมง','Ramen'],['rice','ข้าว','Rice'],['appetizer','ของทานเล่น','Appetizers'],['drink','เครื่องดื่ม','Drinks'],['prep','เตรียมวัตถุดิบ','Preparation'],['addon','ท็อปปิ้งเพิ่ม','Add-on']];
+const PHOTO_CROP=[0.71,0.3,0.95,0.65];
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const catInfo=k=>CATS.find(c=>c[0]===k)||[k,k,''];
+const norm=s=>String(s||'').toLowerCase().normalize('NFC').replace(/[ัิ-ฺ็-๎]/g,'').replace(/[^a-z0-9฀-๿]+/g,'');
+let token=null,me=null,menus=[],cat='all',q='';
+try{token=localStorage.getItem('chiho_sop_token')}catch(e){}
+
+async function rpc(fn,args){
+ const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(args||{})});
+ const t=await r.text(); let j=null; try{j=t?JSON.parse(t):null}catch(e){}
+ if(!r.ok){const m=(j&&j.message)||t||r.status; if(String(m).includes('not_signed_in')){signOut(true)} throw new Error(m)}
+ return j;
+}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.remove('hidden');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.add('hidden'),3200)}
+
+/* ---------- login ---------- */
+function showLogin(){$('#app').classList.add('hidden');$('#login').classList.remove('hidden');setTimeout(()=>$('#lu').focus(),50)}
+$('#lshow').onclick=()=>{const p=$('#lp');p.type=p.type==='password'?'text':'password';$('#lshow').textContent=p.type==='password'?'แสดง':'ซ่อน'};
+$('#lform').onsubmit=async e=>{
+ e.preventDefault();$('#lerr').textContent='';$('#lbtn').disabled=true;$('#lbtn').textContent='กำลังเข้าสู่ระบบ…';
+ try{const r=await rpc('chiho_login',{p_user:$('#lu').value,p_pw:$('#lp').value});
+  if(!r||!r.ok){$('#lerr').textContent='ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง'}
+  else{token=r.token;try{localStorage.setItem('chiho_sop_token',token)}catch(e){};me={user:r.user,role:r.role};$('#lp').value='';start()}
+ }catch(err){$('#lerr').textContent='เชื่อมต่อไม่ได้ ลองอีกครั้ง'}
+ $('#lbtn').disabled=false;$('#lbtn').textContent='เข้าสู่ระบบ';
+};
+async function signOut(silent){
+ if(!silent&&token){try{await rpc('chiho_logout',{p_token:token})}catch(e){}}
+ token=null;me=null;try{localStorage.removeItem('chiho_sop_token')}catch(e){}
+ closeAll();showLogin();
+}
+$('#outBtn').onclick=()=>signOut();
+
+async function boot(){
+ if(!token)return showLogin();
+ try{me=await rpc('chiho_whoami',{p_token:token});start()}catch(e){if(token)showLogin()}
+}
+async function start(){
+ $('#login').classList.add('hidden');$('#app').classList.remove('hidden');
+ $('#whoName').textContent=(me.role==='admin'?'แอดมิน · ':'')+me.user;
+ $('#adminBtn').classList.toggle('hidden',me.role!=='admin');
+ await loadMenus();
+}
+async function loadMenus(){
+ $('#main').innerHTML='<p class="status">กำลังโหลดชั้นหนังสือ…</p>';
+ try{menus=await rpc('chiho_menus_list',{p_token:token})||[];render()}
+ catch(e){$('#main').innerHTML='<p class="status">โหลดไม่สำเร็จ <button class="btn ghost" id="retry">ลองใหม่</button></p>';$('#retry').onclick=loadMenus}
+}
+
+/* ---------- shelves ---------- */
+function isNew(m){if(!m.doc_date)return false;const d=new Date(m.doc_date+'T00:00:00');return (Date.now()-d)/864e5<=14}
+function fmtDate(s){if(!s)return '-';const d=new Date(String(s).length<=10?s+'T00:00:00':s);return d.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'})}
+function coverHTML(m,big){
+ const c=catInfo(m.category);
+ const inner=m.cover?`<img src="${esc(m.cover)}" alt="" loading="lazy">`
+  :`<div class="typo"><span class="mask round" aria-hidden="true"></span><span class="en">${esc(m.name_en||m.name_th)}</span></div>`;
+ return `<div class="cov">${inner}${big?'':`<span class="tag">${esc(c[1])}</span>`}${isNew(m)?'<span class="new">ใหม่</span>':''}</div>`;
+}
+function bookHTML(m){
+ return `<button class="book" data-id="${esc(m.id)}" aria-label="${esc(m.name_th)} ${esc(m.name_en)}">${coverHTML(m)}
+  <span class="meta"><span class="th">${esc(m.name_th)}</span><span class="en">${esc(m.name_en)}</span><span class="pg">${m.page_count?esc(m.page_count)+' หน้า':'ยังไม่มีหน้าคู่มือ'}</span></span></button>`;
+}
+function matches(m){
+ if(cat!=='all'&&m.category!==cat)return false;
+ if(!q.trim())return true;
+ const c=catInfo(m.category);
+ const hay=norm([m.name_th,m.name_en,m.aliases,c[1],c[2],m.description].join(' '));
+ return q.trim().split(/\s+/).every(t=>hay.includes(norm(t)));
+}
+function render(){
+ const counts={};menus.forEach(m=>counts[m.category]=(counts[m.category]||0)+1);
+ const cats=[['all','ทั้งหมด','All'],...CATS.filter(c=>counts[c[0]]),...Object.keys(counts).filter(k=>!CATS.some(c=>c[0]===k)).map(k=>[k,k,''])];
+ $('#chips').innerHTML=cats.map(c=>`<button class="chip" data-cat="${esc(c[0])}" aria-pressed="${cat===c[0]}">${esc(c[1])}<b>${c[0]==='all'?menus.length:counts[c[0]]}</b></button>`).join('');
+ const list=menus.filter(matches);
+ if(!menus.length){$('#main').innerHTML=`<div class="empty"><span class="mask round"></span><p>ยังไม่มีคู่มือในห้องสมุด${me.role==='admin'?' กด “จัดการ” เพื่อเพิ่มเมนู':''}</p></div>`;return}
+ if(!list.length){$('#main').innerHTML=`<div class="empty"><span class="mask round"></span><p>ไม่พบเมนูที่ตรงกับ “${esc(q)}”<br>ลองพิมพ์ชื่อสั้นลง หรือค้นเป็นภาษาอังกฤษ</p></div>`;return}
+ const groups=q.trim()?[['result','ผลการค้นหา',list.length+' เล่ม']]:cats.filter(c=>c[0]!=='all'&&(cat==='all'||cat===c[0]));
+ $('#main').innerHTML=groups.map(g=>{
+  const items=g[0]==='result'?list:list.filter(m=>m.category===g[0]);
+  if(!items.length)return '';
+  return `<section class="shelf"><h2>${esc(g[1])}<span class="en">${esc(g[0]==='result'?'':g[2])}</span><span class="n">${items.length} เล่ม</span></h2><div class="grid">${items.map(bookHTML).join('')}</div></section>`;
+ }).join('');
+}
+$('#chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.cat;render()};
+$('#q').oninput=e=>{q=e.target.value;$('#qx').classList.toggle('hidden',!q);render()};
+$('#qx').onclick=()=>{q='';$('#q').value='';$('#qx').classList.add('hidden');render();$('#q').focus()};
+document.addEventListener('click',e=>{const b=e.target.closest('.book');if(b&&!b.closest('#aBody'))openDetail(b.dataset.id)});
+
+/* ---------- detail ---------- */
+let cur=null;
+function openDetail(id){
+ const m=menus.find(x=>x.id===id);if(!m)return;cur=m;
+ const c=catInfo(m.category);
+ const rel=menus.filter(x=>x.category===m.category&&x.id!==m.id).slice(0,10);
+ $('#dBody').innerHTML=`<div class="dhead"><h2 id="dTitle">เกี่ยวกับคู่มือ</h2><button class="close" data-close aria-label="ปิด">×</button></div>
+ <div class="dgrid">
+  <div class="dcov">${coverHTML(m,true)}</div>
+  <div class="ab"><p class="th">${esc(m.name_th)}</p><p class="enl">${esc(m.name_en)}</p>
+   ${m.description?`<h3>คู่มือนี้มีอะไร</h3><p>${esc(m.description)}</p>`:''}
+   ${rel.length?`<h3>เมนูที่เกี่ยวข้อง</h3><div class="rel">${rel.map(bookHTML).join('')}</div>`:''}</div>
+  <div class="det"><h3>รายละเอียด</h3><dl>
+   <dt>หมวด</dt><dd>${esc(c[1])}${c[2]?' · '+esc(c[2]):''}</dd>
+   <dt>จำนวนหน้า</dt><dd>${esc(m.page_count||0)} หน้า</dd>
+   <dt>ฉบับวันที่</dt><dd>${esc(fmtDate(m.doc_date))}</dd>
+   <dt>คู่มือเลขที่</dt><dd>${m.src_no?String(m.src_no).padStart(2,'0'):'-'}${m.page_from?` (หน้า ${esc(m.page_from)}–${esc(m.page_to)})`:''}</dd>
+   <dt>อัปเดตในระบบ</dt><dd>${esc(fmtDate(m.updated_at))}</dd>
+   <dt>ภาษา</dt><dd>ไทย / English</dd></dl></div>
+ </div>
+ <div class="dfoot"><button class="btn pri" id="dRead" ${m.page_count?'':'disabled'}>อ่านคู่มือ</button>${me.role==='admin'?'<button class="btn ghost" id="dEdit">แก้ไข</button>':''}<span class="sp"></span><button class="btn ghost" data-close>ปิด</button></div>`;
+ show('#detail');
+ $('#dRead').onclick=()=>openReader(m);
+ if($('#dEdit'))$('#dEdit').onclick=()=>{hide('#detail');openAdmin('edit',m)};
+}
+function show(s){$(s).classList.remove('hidden');document.body.style.overflow='hidden';const f=$(s).querySelector('button,input');f&&f.focus()}
+function hide(s){$(s).classList.add('hidden');if(['#detail','#admin','#reader'].every(x=>$(x).classList.contains('hidden')))document.body.style.overflow=''}
+function closeAll(){['#detail','#admin','#reader'].forEach(hide)}
+['#detail','#admin'].forEach(s=>$(s).addEventListener('click',e=>{if(e.target===$(s)||e.target.closest('[data-close]'))hide(s)}));
+document.addEventListener('keydown',e=>{
+ if(!$('#reader').classList.contains('hidden')){if(e.key==='Escape')closeReader();if(e.key==='ArrowRight')go(rp+1);if(e.key==='ArrowLeft')go(rp-1);return}
+ if(e.key==='Escape'){if(!$('#admin').classList.contains('hidden'))hide('#admin');else hide('#detail')}
+});
+
+/* ---------- reader ---------- */
+const cache=new Map();let rm=null,rp=1,rio=null;
+async function pageImg(id,n){const k=id+'#'+n;if(!cache.has(k))cache.set(k,rpc('chiho_page_get',{p_token:token,p_id:id,p_no:n}).catch(e=>{cache.delete(k);throw e}));return cache.get(k)}
+function openReader(m){
+ rm=m;rp=1;$('#rTitle').innerHTML=esc(m.name_th)+`<small class="en">${esc(m.name_en)}</small>`;
+ const box=$('#pages');box.classList.remove('zoom');$('#rZoom').textContent='ซูม';
+ box.innerHTML=Array.from({length:m.page_count},(_,i)=>`<div class="pg" data-n="${i+1}"><span class="ld">กำลังโหลดหน้า ${i+1}…</span></div>`).join('');
+ $('#rRange').max=m.page_count;$('#rRange').value=1;
+ show('#reader');box.scrollLeft=0;
+ if(rio)rio.disconnect();
+ rio=new IntersectionObserver(ents=>{ents.forEach(en=>{if(en.isIntersecting&&en.intersectionRatio>.5){rp=+en.target.dataset.n;upd();[rp,rp+1,rp-1].forEach(load)}})},{root:box,threshold:[.5]});
+ box.querySelectorAll('.pg').forEach(p=>rio.observe(p));
+ load(1);load(2);upd();
+}
+async function load(n){
+ if(!rm||n<1||n>rm.page_count)return;const el=$(`#pages .pg[data-n="${n}"]`);if(!el||el.dataset.ok)return;el.dataset.ok=1;
+ try{const src=await pageImg(rm.id,n);if(!src){el.innerHTML='<span class="ld">ไม่พบหน้านี้</span>';return}
+  const im=new Image();im.alt='หน้า '+n;im.src=src;el.innerHTML='';el.appendChild(im)}
+ catch(e){delete el.dataset.ok;el.innerHTML=`<span class="ld">โหลดไม่สำเร็จ แตะเพื่อลองใหม่</span>`;el.onclick=()=>load(n)}
+}
+function upd(){$('#rNum').textContent=rp+' / '+(rm?rm.page_count:0);$('#rRange').value=rp;$('#rPrev').disabled=rp<=1;$('#rNext').disabled=rm&&rp>=rm.page_count}
+function go(n){if(!rm)return;n=Math.max(1,Math.min(rm.page_count,n));const el=$(`#pages .pg[data-n="${n}"]`);el&&el.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})}
+function closeReader(){hide('#reader');if(rio)rio.disconnect();rm=null}
+$('#rClose').onclick=closeReader;$('#rPrev').onclick=()=>go(rp-1);$('#rNext').onclick=()=>go(rp+1);
+$('#rRange').oninput=e=>{const n=+e.target.value;const el=$(`#pages .pg[data-n="${n}"]`);el&&el.scrollIntoView({inline:'center',block:'nearest'})};
+$('#rZoom').onclick=()=>{const b=$('#pages');b.classList.toggle('zoom');$('#rZoom').textContent=b.classList.contains('zoom')?'พอดีจอ':'ซูม';go(rp)};
+
+/* ---------- admin ---------- */
+let pdfjs=null;
+async function getPdfjs(){
+ if(!pdfjs){pdfjs=await import(PDFJS+'build/pdf.min.mjs');pdfjs.GlobalWorkerOptions.workerSrc=PDFJS+'build/pdf.worker.min.mjs'}
+ return pdfjs;
+}
+async function openPdf(file){const lib=await getPdfjs();return lib.getDocument({data:await file.arrayBuffer(),cMapUrl:PDFJS+'cmaps/',cMapPacked:true,standardFontDataUrl:PDFJS+'standard_fonts/'}).promise}
+async function renderPage(doc,n,width){
+ const p=await doc.getPage(n);const v0=p.getViewport({scale:1});const v=p.getViewport({scale:width/v0.width});
+ const c=document.createElement('canvas');c.width=Math.round(v.width);c.height=Math.round(v.height);
+ const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+ await p.render({canvasContext:x,viewport:v}).promise;return c;
+}
+function cropCover(canvas,crop){
+ const [a,b,c,d]=crop.map(Number);const sx=a*canvas.width,sy=b*canvas.height,sw=(c-a)*canvas.width,sh=(d-b)*canvas.height;
+ const W=520,H=Math.round(W*sh/sw);const o=document.createElement('canvas');o.width=W;o.height=H;
+ o.getContext('2d').drawImage(canvas,sx,sy,sw,sh,0,0,W,H);return o.toDataURL('image/jpeg',.8);
+}
+function fileCover(file){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const W=560,H=Math.round(W*im.height/im.width);const o=document.createElement('canvas');o.width=W;o.height=H;o.getContext('2d').drawImage(im,0,0,W,H);URL.revokeObjectURL(im.src);res(o.toDataURL('image/jpeg',.82))};im.onerror=rej;im.src=URL.createObjectURL(file)})}
+async function withRetry(f){for(let i=0;;i++){try{return await f()}catch(e){if(i>=2||String(e.message).includes('admin_only'))throw e;await new Promise(r=>setTimeout(r,800*(i+1)))}}}
+/* upload pages from a pdf into a menu; returns count */
+async function importPdf(doc,m,from,to,coverMode,progress){
+ from=Math.max(1,from||1);to=Math.min(doc.numPages,to||doc.numPages);let cover=null,n=0;
+ for(let p=from;p<=to;p++){
+  const c=await renderPage(doc,p,1600);n++;
+  if(p===from&&coverMode==='photo')cover=cropCover(c,m.cover_crop&&m.cover_crop.length===4?m.cover_crop:PHOTO_CROP);
+  const img=c.toDataURL('image/jpeg',.8);
+  await withRetry(()=>rpc('chiho_page_put',{p_token:token,p_id:m.id,p_no:n,p_img:img}));
+  progress&&progress(n,to-from+1);
+ }
+ await withRetry(()=>rpc('chiho_pages_done',{p_token:token,p_id:m.id,p_count:n,p_cover:coverMode==='photo'?cover:coverMode==='typo'?'':null}));
+ return n;
+}
+
+function openAdmin(tab,m){
+ $('#aBody').innerHTML=`<div class="dhead"><h2>จัดการห้องสมุด</h2><button class="close" data-close aria-label="ปิด">×</button></div>
+ <div class="tabs" role="tablist"><button role="tab" data-t="menus">เมนูทั้งหมด</button><button role="tab" data-t="edit">${m?'แก้ไขเมนู':'เพิ่มเมนู'}</button><button role="tab" data-t="import">นำเข้า PDF หลายไฟล์</button><button role="tab" data-t="users">ผู้ใช้</button></div>
+ <div class="pane" id="pane"></div>`;
+ show('#admin');
+ $('#aBody .tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b)setTab(b.dataset.t,b.dataset.t==='edit'?m:null)};
+ setTab(tab||'menus',m);
+}
+function setTab(t,m){
+ document.querySelectorAll('#aBody [data-t]').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
+ ({menus:paneMenus,edit:paneEdit,import:paneImport,users:paneUsers})[t](m);
+}
+$('#adminBtn').onclick=()=>openAdmin('menus');
+
+function paneMenus(){
+ $('#pane').innerHTML=`<div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap"><button class="btn pri" id="aNew">+ เพิ่มเมนูใหม่</button><span class="hint" style="align-self:center">${menus.length} เมนู · แตะ “แก้ไข” เพื่อเปลี่ยนชื่อ รายละเอียด ปก หรืออัปโหลดคู่มือฉบับใหม่</span></div>
+ <div class="rows">${menus.map(m=>`<div class="row">${m.cover?`<img src="${esc(m.cover)}" alt="">`:'<span class="ph"></span>'}<div class="tx"><b>${esc(m.name_th)}</b><span>${esc(m.name_en)} · ${esc(catInfo(m.category)[1])} · ${esc(m.page_count)} หน้า</span></div><button class="btn ghost" data-edit="${esc(m.id)}">แก้ไข</button></div>`).join('')}</div>`;
+ $('#aNew').onclick=()=>{document.querySelector('#aBody [data-t=edit]').textContent='เพิ่มเมนู';setTab('edit',null)};
+ $('#pane').onclick=e=>{const b=e.target.closest('[data-edit]');if(b){const m=menus.find(x=>x.id===b.dataset.edit);document.querySelector('#aBody [data-t=edit]').textContent='แก้ไขเมนู';setTab('edit',m)}};
+}
+function paneEdit(m){
+ const e=m||{id:'',category:'ramen',name_th:'',name_en:'',aliases:'',description:'',sort:100};
+ const hasPhoto=!!(m&&m.cover);
+ $('#pane').innerHTML=`<form class="form" id="ef">
+ <label class="field"><span>ชื่อเมนู (ไทย) *</span><input class="inp" name="name_th" required value="${esc(e.name_th)}"></label>
+ <label class="field"><span>Menu name (English)</span><input class="inp" name="name_en" value="${esc(e.name_en)}"></label>
+ <label class="field"><span>หมวด</span><select class="inp" name="category">${CATS.map(c=>`<option value="${c[0]}" ${c[0]===e.category?'selected':''}>${c[1]} · ${c[2]}</option>`).join('')}${CATS.some(c=>c[0]===e.category)?'':`<option selected value="${esc(e.category)}">${esc(e.category)}</option>`}</select></label>
+ <label class="field"><span>ลำดับบนชั้น (เลขน้อยขึ้นก่อน)</span><input class="inp" name="sort" type="number" value="${esc(e.sort)}"></label>
+ <label class="field full"><span>คำค้นหาเพิ่มเติม (ชื่อเล่น ภาษาอังกฤษ/ญี่ปุ่น คั่นด้วยเว้นวรรค)</span><input class="inp" name="aliases" value="${esc(e.aliases)}" placeholder="เช่น gyoza kyoza เกี๊ยว"></label>
+ <label class="field full"><span>คู่มือนี้มีอะไร (คำอธิบายสั้น ๆ)</span><textarea class="inp" name="description">${esc(e.description)}</textarea></label>
+ <label class="field"><span>เลขที่คู่มือ</span><input class="inp" name="src_no" type="number" value="${esc(e.src_no??'')}"></label>
+ <label class="field"><span>ฉบับวันที่</span><input class="inp" name="doc_date" type="date" value="${esc(e.doc_date||'')}"></label>
+ <div class="field full"><span>ไฟล์คู่มือ PDF ${m?'(เลือกเฉพาะเมื่อต้องการแทนที่หน้าเดิม)':''}</span><input class="inp" type="file" id="ePdf" accept="application/pdf">
+  <div class="form" style="margin-top:10px"><label class="field"><span>ตั้งแต่หน้า</span><input class="inp" id="eFrom" type="number" min="1" placeholder="1"></label><label class="field"><span>ถึงหน้า</span><input class="inp" id="eTo" type="number" min="1" placeholder="หน้าสุดท้าย"></label></div>
+  <p class="hint">ใช้เมื่อ PDF หนึ่งไฟล์มีหลายเมนู เช่น คู่มือราเมงรวมเล่ม ปล่อยว่างไว้เพื่อใช้ทุกหน้า</p></div>
+ <div class="field full"><span>หน้าปก</span><div class="radio">
+  <label><input type="radio" name="cov" value="keep" ${m?'checked':''} ${m?'':'disabled'}> ใช้ปกเดิม</label>
+  <label><input type="radio" name="cov" value="photo" ${m?'':'checked'}> ภาพอาหารจากหน้าแรกของคู่มือ</label>
+  <label><input type="radio" name="cov" value="typo"> ปกตัวอักษรสีแบรนด์</label>
+  <label><input type="radio" name="cov" value="file"> อัปโหลดรูปเอง</label></div>
+  <input class="inp hidden" type="file" id="eImg" accept="image/*"></div>
+ <div class="full"><div class="bar hidden" id="eBar"><i></i></div><div class="err" id="eErr"></div>
+ <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn pri" id="eSave">บันทึก</button>${m?'<button type="button" class="btn ghost" id="eDel">ลบเมนูนี้</button>':''}</div>
+ <div id="eConfirm"></div></div></form>`;
+ const f=$('#ef');
+ f.querySelectorAll('[name=cov]').forEach(r=>r.onchange=()=>$('#eImg').classList.toggle('hidden',f.cov.value!=='file'));
+ if($('#eDel'))$('#eDel').onclick=()=>{$('#eConfirm').innerHTML=`<div class="confirm">ลบ “${esc(m.name_th)}” และทุกหน้าคู่มือของเมนูนี้ออกจากห้องสมุด? ย้อนกลับไม่ได้ <div style="margin-top:10px;display:flex;gap:8px"><button type="button" class="btn warn" id="eDelYes">ลบเลย</button><button type="button" class="btn ghost" id="eDelNo">ยกเลิก</button></div></div>`;
+  $('#eDelNo').onclick=()=>$('#eConfirm').innerHTML='';
+  $('#eDelYes').onclick=async()=>{try{await rpc('chiho_menu_delete',{p_token:token,p_id:m.id});toast('ลบเมนูแล้ว');await loadMenus();setTab('menus')}catch(err){$('#eErr').textContent='ลบไม่สำเร็จ: '+err.message}}};
+ f.onsubmit=async ev=>{
+  ev.preventDefault();$('#eErr').textContent='';const btn=$('#eSave');btn.disabled=true;btn.textContent='กำลังบันทึก…';
+  const fd=Object.fromEntries(new FormData(f));const pdf=$('#ePdf').files[0];const covMode=fd.cov;
+  try{
+   if(!m&&!pdf)throw new Error('กรุณาเลือกไฟล์ PDF ของคู่มือ');
+   if(covMode==='file'&&!$('#eImg').files[0])throw new Error('กรุณาเลือกรูปปก');
+   if(covMode==='photo'&&!pdf&&m)throw new Error('ต้องเลือก PDF เพื่อสร้างปกจากหน้าแรก');
+   const body={old_id:m?m.id:'',id:m?m.id:'',sort:fd.sort||100,category:fd.category,name_th:fd.name_th.trim(),name_en:fd.name_en.trim(),aliases:fd.aliases.trim(),description:fd.description.trim(),
+     src_no:fd.src_no||null,doc_date:fd.doc_date||null,page_from:pdf?(+$('#eFrom').value||1):(m?m.page_from:null),page_to:pdf?(+$('#eTo').value||null):(m?m.page_to:null),cover_crop:m&&m.cover_crop?m.cover_crop:PHOTO_CROP};
+   const id=await rpc('chiho_menu_save',{p_token:token,p_menu:body});
+   const tgt={...body,id};
+   if(pdf){
+    $('#eBar').classList.remove('hidden');const doc=await openPdf(pdf);
+    await importPdf(doc,tgt,+$('#eFrom').value||1,+$('#eTo').value||doc.numPages,covMode==='photo'?'photo':covMode==='typo'?'typo':'keep',(i,t)=>{$('#eBar i').style.width=(i/t*100)+'%';btn.textContent=`อัปโหลดหน้า ${i}/${t}…`});
+   }else if(covMode==='typo'){await rpc('chiho_pages_done',{p_token:token,p_id:id,p_count:m.page_count,p_cover:''})}
+   if(covMode==='file'){const c=await fileCover($('#eImg').files[0]);const cnt=menus.find(x=>x.id===id)?.page_count||0;
+    await rpc('chiho_pages_done',{p_token:token,p_id:id,p_count:pdf?(+$('#eTo').value||9999)-(+$('#eFrom').value||1)+1:cnt,p_cover:c})}
+   toast('บันทึกแล้ว');await loadMenus();setTab('menus');
+  }catch(err){$('#eErr').textContent=err.message;btn.disabled=false;btn.textContent='บันทึก'}
+ };
+}
+function paneImport(){
+ $('#pane').innerHTML=`<p class="hint" style="font-size:15px">เลือกไฟล์ PDF ต้นฉบับได้หลายไฟล์พร้อมกัน ระบบจะจับคู่จากเลขหน้าชื่อไฟล์ (เช่น <b>08.</b>Chiho_SOO Manual เกี๊ยวซ่า.pdf) กับ “เลขที่คู่มือ” ของแต่ละเมนู แล้วตัดหน้าตามช่วงที่ตั้งไว้ คู่มือรวมเล่มจะถูกแยกเป็นหลายเมนูให้อัตโนมัติ</p>
+ <input class="inp" type="file" id="iFiles" accept="application/pdf" multiple>
+ <div id="iPlan" style="margin-top:14px"></div>`;
+ $('#iFiles').onchange=()=>{
+  const files=[...$('#iFiles').files];const plan=[];
+  files.forEach(f=>{const n=parseInt((f.name.match(/^\s*(\d+)/)||[])[1]);menus.filter(m=>m.src_no===n).forEach(m=>plan.push({f,m}))});
+  const miss=files.filter(f=>!plan.some(p=>p.f===f));
+  $('#iPlan').innerHTML=`<div class="rows">${plan.map((p,i)=>`<div class="row"><div class="tx"><b>${esc(p.m.name_th)}</b><span>${esc(p.f.name)} · หน้า ${esc(p.m.page_from||1)}–${esc(p.m.page_to||'สุดท้าย')}</span></div><span id="ip${i}" class="hint">รอ</span></div>`).join('')}</div>
+  ${miss.length?`<p class="hint">ไม่พบเมนูที่ตรงกับ: ${miss.map(f=>esc(f.name)).join(', ')}</p>`:''}
+  <div class="bar"><i id="iBar"></i></div><div style="display:flex;gap:10px;margin-top:8px"><button class="btn pri" id="iGo" ${plan.length?'':'disabled'}>เริ่มนำเข้า ${plan.length} เมนู</button></div>`;
+  $('#iGo').onclick=async()=>{
+   $('#iGo').disabled=true;const tot=plan.reduce((s,p)=>s+((p.m.page_to||0)-(p.m.page_from||1)+1),0)||plan.length;let done=0;const docs=new Map();
+   for(let i=0;i<plan.length;i++){const p=plan[i];const st=$('#ip'+i);
+    try{if(!docs.has(p.f))docs.set(p.f,await openPdf(p.f));const doc=docs.get(p.f);
+     const mode=p.m.cover_crop&&p.m.cover_crop.length===4?'photo':'typo';
+     await importPdf(doc,p.m,p.m.page_from||1,p.m.page_to||doc.numPages,mode,(k,t)=>{st.textContent=`${k}/${t}`;$('#iBar').style.width=Math.min(100,(done+k)/tot*100)+'%'});
+     done+=(p.m.page_to||doc.numPages)-(p.m.page_from||1)+1;st.textContent='✓ เสร็จ'}
+    catch(e){st.textContent='ผิดพลาด: '+e.message}}
+   $('#iBar').style.width='100%';toast('นำเข้าเสร็จแล้ว');await loadMenus();
+  };
+ };
+}
+async function paneUsers(){
+ $('#pane').innerHTML='<p class="hint">กำลังโหลด…</p>';
+ let us=[];try{us=await rpc('chiho_users_list',{p_token:token})}catch(e){$('#pane').innerHTML='<p class="err">โหลดผู้ใช้ไม่สำเร็จ</p>';return}
+ $('#pane').innerHTML=`<div class="rows">${us.map(u=>`<div class="row"><div class="tx"><b>${esc(u.user)}</b><span>${u.role==='admin'?'แอดมิน · เพิ่ม/แก้ไขเมนูได้':'พนักงาน · อ่านอย่างเดียว'}</span></div><button class="btn ghost" data-u="${esc(u.user)}" data-r="${esc(u.role)}">เปลี่ยนรหัส/สิทธิ์</button></div>`).join('')}</div>
+ <h3 style="margin:22px 0 8px;font-size:16px">เพิ่มหรือแก้ไขผู้ใช้</h3>
+ <form class="form" id="uf"><label class="field"><span>ชื่อผู้ใช้</span><input class="inp" name="u" required autocapitalize="none"></label>
+ <label class="field"><span>รหัสผ่านใหม่ (เว้นว่าง = ใช้รหัสเดิม)</span><input class="inp" name="p" type="text" autocomplete="new-password"></label>
+ <label class="field"><span>สิทธิ์</span><select class="inp" name="r"><option value="staff">พนักงาน (อ่าน)</option><option value="admin">แอดมิน (จัดการ)</option></select></label>
+ <div class="field" style="align-self:end"><button class="btn pri wide">บันทึกผู้ใช้</button></div><div class="err full" id="uErr"></div>
+ <div class="full" id="uDelBox"></div></form>`;
+ const f=$('#uf');
+ $('#pane').querySelector('.rows').onclick=e=>{const b=e.target.closest('[data-u]');if(!b)return;f.u.value=b.dataset.u;f.r.value=b.dataset.r;f.p.focus();
+  $('#uDelBox').innerHTML=b.dataset.u===me.user?'':`<button type="button" class="btn ghost" id="uDel">ลบผู้ใช้ ${esc(b.dataset.u)}</button>`;
+  if($('#uDel'))$('#uDel').onclick=async()=>{try{await rpc('chiho_user_delete',{p_token:token,p_user:b.dataset.u});toast('ลบผู้ใช้แล้ว');paneUsers()}catch(err){$('#uErr').textContent=err.message}}};
+ f.onsubmit=async e=>{e.preventDefault();try{await rpc('chiho_user_save',{p_token:token,p_user:f.u.value,p_pw:f.p.value,p_role:f.r.value});toast('บันทึกผู้ใช้แล้ว');paneUsers()}catch(err){$('#uErr').textContent=err.message.includes('password_required')?'ผู้ใช้ใหม่ต้องตั้งรหัสผ่าน':err.message}};
+}
+
+boot();
+}
+</script>
+</body>
+</html>
