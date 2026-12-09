@@ -19,17 +19,23 @@ A web "online library" where Chiho Ramen staff read menu SOP manuals, search by 
 - Manual pages are stored as JPEG data URLs (1600 px wide) in `chiho_pages`, fetched one page at a time only after login. Covers are small JPEG crops stored on `chiho_menus.cover`.
 - Admin import uses pdf.js in the browser: admin picks PDFs, pages are rendered and uploaded.
 
-## Updating manuals later
+## How people get in
 
-- New or revised PDF: log in as `elle`, press **จัดการ**, open the menu, upload the PDF (pick page range for the 72-page ramen deck), save.
-- Bulk re-import: **จัดการ > นำเข้า PDF หลายไฟล์**, files matched by leading number (01–15) to `src_no`.
-- Test: log in as `chiho`, search `เกี๊ยวซ่า`, `gyoza`, `ต้มยำ`, `tonkotsu`, open a book, read pages.
+- **Learners (ผู้เรียน)**: scan the QR poster (`QR-ห้องสมุด-Chiho.png`) and the library opens, no login. The QR link carries a secret key; the page saves it on the phone, so later visits open straight away. Read-only. Anyone without the QR sees only the admin login page.
+- **Admin**: open the site and log in as `elle` / `Welcome1`. Learners who scanned can also tap **แอดมิน** at the top right.
+- A staff password account `chiho` / `Welcome1` also exists (read-only); it is not needed for the QR.
 
-## Logins
+## Admin tools (จัดการ)
 
-- Staff: `chiho` / `Welcome1` (request typed "Welcoem1"; confirm with elle)
-- Admin: `elle` / `Welcome1`
-- Change passwords and add users in the app: จัดการ > ผู้ใช้.
+- **เมนูทั้งหมด / เพิ่มเมนู**: add, edit, delete menus; upload a new PDF to replace pages (pick a page range for the 72-page ramen deck).
+- **นำเข้า PDF หลายไฟล์**: bulk import, matched by the leading number (01–15) to `src_no`.
+- **ผู้ใช้**: add users, change passwords and roles.
+- **QR ผู้เรียน**: show, copy or download the learner QR. **สร้างคิวอาร์ใหม่** changes the key: every printed QR stops working and phones that scanned it are signed out.
+- **เวลาเปิดปิด**: open 24 hours, closed until further notice, or open on chosen days between two times (Bangkok time; a close time earlier than the open time means overnight). Outside the hours learners see "ห้องสมุด Chiho ปิดอยู่" with the opening times. Enforced in the database; admins always get in.
+
+## Tests run (9 Dec 2026)
+
+QR key login, wrong key refused, learner cannot use admin functions, reserved `_learner` account cannot be edited, deleted or logged in with a password, closed / scheduled / overnight hours, admin access while closed, Thai and English search (tone marks ignored), mobile layout, reader on mobile.
 
 ## Menu books (seed.sql)
 
