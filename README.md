@@ -1,17 +1,16 @@
-# Chiho Menu SOP Library: handoff
+# ห้องสมุด Chiho (Chiho Menu SOP Library)
 
 A web "online library" where Chiho Ramen staff read menu SOP manuals, search by Thai or English menu name. Staff login `chiho` (read only), admin login `elle` (add, edit, delete menus, upload PDFs, manage users).
 
-## Status (9 Dec 2026, 12:15 Bangkok)
+## Status (9 Dec 2026, live)
+
+**URL: https://dujdaobunyarit.github.io/chiho-sop-library/**
 
 | Part | State |
 |---|---|
-| Web page `index.html` | Done. Single file, no build step. Brand look from the Chiho template (Mushroom Grey #D8CEC1, Hickory #362015, Montserrat + Noto Sans Thai, real logo embedded). |
-| Database `schema.sql` | Written, **not yet run**. Two attempts timed out waiting for the Supabase approval prompt. |
-| Menu list `seed.sql` | Written, not yet run. 25 menu books. |
-| SOP PDFs | All 15 files (146 pages) from the 4 SharePoint folders, in `sop-pdfs/chiho-sop-all.zip` and in elle's Mac `~/Downloads/chiho-sop-all.zip`. |
-| Hosting | **Not yet published.** Plan: GitHub Pages under the Dujdaobunyarit account, same as bonchon-manager-game. Chrome was not signed in to GitHub. |
-| Page images | Not yet imported (needs the steps below). |
+| Web page `index.html` | Live on GitHub Pages (repo `Dujdaobunyarit/chiho-sop-library`). Name: ห้องสมุด Chiho. |
+| Database | `schema.sql` + `seed.sql` applied to Supabase project `gwzsjlxvvpuslevlfqdt`. 25 menu books, logins `chiho` and `elle`. |
+| Page images | All 25 books imported (pages rendered at 1600 px, covers cropped). |
 
 ## How it works
 
@@ -20,12 +19,11 @@ A web "online library" where Chiho Ramen staff read menu SOP manuals, search by 
 - Manual pages are stored as JPEG data URLs (1600 px wide) in `chiho_pages`, fetched one page at a time only after login. Covers are small JPEG crops stored on `chiho_menus.cover`.
 - Admin import uses pdf.js in the browser: admin picks PDFs, pages are rendered and uploaded.
 
-## Finish in 4 steps
+## Updating manuals later
 
-1. **Database**: run `schema.sql`, then `seed.sql`, in the Supabase SQL editor for project `gwzsjlxvvpuslevlfqdt`.
-2. **Publish**: create a public repo (e.g. `Dujdaobunyarit/chiho-sop-library`), add `index.html` at the root, enable GitHub Pages (Settings > Pages > Deploy from branch `main` / root). URL becomes `https://dujdaobunyarit.github.io/chiho-sop-library/`.
-3. **Import the manuals**: unzip `chiho-sop-all.zip`, open the site, log in as `elle`, press **จัดการ > นำเข้า PDF หลายไฟล์**, select all 15 PDFs, press **เริ่มนำเข้า**. Files are matched by their leading number (01–15) to `src_no`; the 72-page ramen/curry deck (07) is split into 11 books by page range automatically. Takes a few minutes.
-4. **Test**: log in as `chiho`, search `เกี๊ยวซ่า`, `gyoza`, `ต้มยำ`, `tonkotsu`, open a book, read pages.
+- New or revised PDF: log in as `elle`, press **จัดการ**, open the menu, upload the PDF (pick page range for the 72-page ramen deck), save.
+- Bulk re-import: **จัดการ > นำเข้า PDF หลายไฟล์**, files matched by leading number (01–15) to `src_no`.
+- Test: log in as `chiho`, search `เกี๊ยวซ่า`, `gyoza`, `ต้มยำ`, `tonkotsu`, open a book, read pages.
 
 ## Logins
 
